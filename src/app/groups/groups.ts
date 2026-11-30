@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { GroupPreview } from './group-preview/group-preview';
 import { GroupPlaceholder } from './group-placeholder/group-placeholder';
 import { GroupsHeader } from './groups-header/groups-header';
@@ -19,6 +19,7 @@ import { TypeDateService } from './group-preview/type-date-service';
   templateUrl: './groups.html',
 })
 export class Groups implements OnInit {
+  private destroyRef = inject(DestroyRef);
   private backButton = inject(BackButton);
   private gameService = inject(Game);
   private typeDateService = inject(TypeDateService);
@@ -28,7 +29,7 @@ export class Groups implements OnInit {
 
   ngOnInit() {
     this.backButton.hide();
-    interval(1000).pipe(takeUntilDestroyed()).subscribe(() => this.now.set(Date.now()));
+    interval(1000).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.now.set(Date.now()));
   }
 
   private groupsResource = rxResource({
