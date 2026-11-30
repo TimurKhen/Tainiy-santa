@@ -3,7 +3,7 @@
 
 <div
   class="container"
-  [class.is-ended]="data().is_ended"
+  [class.is-ended]="typeDateService.isGroupEnded(data())"
   [routerLink]="['/group', data().id]"
 >
   <div class="top-row">
@@ -32,7 +32,7 @@
     </svg>
   </div>
 
-  @if (!data().is_ended && typeDate.type !== '') {
+  @if (!typeDateService.isGroupEnded(data()) && typeDate.type !== '') {
     <div class="tags">
       <span class="badge date-badge" [class]="typeDate.type">
         <span>
