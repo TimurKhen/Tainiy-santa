@@ -1,4 +1,4 @@
-import { computed, Service, signal } from '@angular/core';
+import { Service } from '@angular/core';
 import { Group } from '../../interfaces/group/group';
 
 export type DateStageType = 'd' | 's' | 't' | '';
@@ -30,14 +30,15 @@ export class TypeDateService {
     return Number.isNaN(parsed.getTime()) ? null : parsed;
   }
 
-  private toStartOfDayTimestamp(date: Date): number {
-    return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+  isGroupEnded(data: Group, now: Date = new Date()): boolean {
+    if (data.is_ended) return true;
+
+    const swapDate = this.parseDate(data.swap_date);
+    return !!swapDate && swapDate.getTime() <= now.getTime();
   }
 
-  isDistributionEnded(data: Group): DistributionStageResult {
-    const now = new Date();
-
-    if (data.is_ended) {
+  isDistributionEnded(data: Group, now: Date = new Date()): DistributionStageResult {
+    if (this.isGroupEnded(data, now)) {
       return { type: '', date: now };
     }
 
@@ -48,26 +49,28 @@ export class TypeDateService {
       return { type: '', date: now };
     }
 
-    const currentDay = this.toStartOfDayTimestamp(now);
-    const distDay = this.toStartOfDayTimestamp(distributionDate);
-    const swapDay = this.toStartOfDayTimestamp(swapDate);
+    const currentTime = now.getTime();
+    const distributionTime = distributionDate.getTime();
+    const swapTime = swapDate.getTime();
+    const sameSwapDay = now.getFullYear() === swapDate.getFullYear()
+      && now.getMonth() === swapDate.getMonth()
+      && now.getDate() === swapDate.getDate();
 
-    if (currentDay === swapDay) {
+    if (sameSwapDay) {
       return { type: 't', date: swapDate };
     }
 
     if (data.is_selected_gifters) {
-      if (currentDay < swapDay) {
-        return { type: 's', date: swapDate };
-      }
-      return { type: '', date: now };
+      return currentTime < swapTime
+        ? { type: 's', date: swapDate }
+        : { type: '', date: now };
     }
 
-    if (currentDay < distDay) {
+    if (currentTime < distributionTime) {
       return { type: 'd', date: distributionDate };
     }
 
-    if (currentDay >= distDay && currentDay < swapDay) {
+    if (currentTime < swapTime) {
       return { type: 's', date: swapDate };
     }
 
