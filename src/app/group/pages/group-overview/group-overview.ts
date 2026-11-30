@@ -12,9 +12,10 @@ import { Telegram } from '../../../telegram/telegram';
 import { Skeleton } from './skeleton/skeleton';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { MatRippleModule } from '@angular/material/core';
+import { EditWishlist } from './edit-wishlist/edit-wishlist';
 
 @Component({
-  imports: [Avatar, DatePipe, RouterLink, Nickname, Header, Skeleton, MatRippleModule],
+  imports: [Avatar, DatePipe, RouterLink, Nickname, Header, Skeleton, MatRippleModule, EditWishlist],
   selector: 'app-group-overview',
   styleUrl: './group-overview.scss',
   templateUrl: './group-overview.html',
@@ -35,6 +36,9 @@ export class GroupOverview implements OnInit {
   isSelectedGifters = computed(() => this.gameData()?.is_selected_gifters);
   isOwner = this.groupContext.isOwner;
   currentUserId = this.tgService.user.id;
+  currentUserWishlist = computed(() =>
+    this.gameData()?.users?.find((user) => user.id === this.currentUserId)?.wishlist ?? '',
+  );
   protected isMakingDistribution = signal<boolean>(false);
 
   constructor() {
@@ -157,6 +161,18 @@ export class GroupOverview implements OnInit {
 
   isRemoving(memberId: number): boolean {
     return this.removingIds().has(memberId);
+  }
+
+  onWishlistSaved(wishlist: string) {
+    this.gameData.update((game) => {
+      if (!game) return game;
+      return {
+        ...game,
+        users: game.users.map((user) =>
+          user.id === this.currentUserId ? { ...user, wishlist } : user,
+        ),
+      };
+    });
   }
 
   protected setGroupIcon(icon: string): string {
