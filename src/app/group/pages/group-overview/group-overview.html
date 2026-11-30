@@ -104,14 +104,14 @@
 
 <div class="bottom-buttons">
   @if (gameData(); as data) {
-    @if (isOwner() && !isSelectedGifters()) {
+    @if (isOwner() && !isSelectedGifters() && !isEnded()) {
       @if (data.users.length >= 2) {
         <button [disabled]="isMakingDistribution()" matRipple class="make-distribution" (click)="makeDistribution()">🎲 Провести жеребьёвку</button>
       } @else {
         <button>Одному сыграть не получится</button>
       }
     } @else {
-      @if (isSelectedGifters()) {
+      @if (isSelectedGifters() || isEnded()) {
         <button>🎁 Обмен {{ data.swap_date | date:"d MMM, HH:mm":"":"ru" }}</button>
       } @else {
         <button>🎲 Жеребьёвка {{ data.distribution_date | date:"d MMM, HH:mm":"":"ru" }}</button>
