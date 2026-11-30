@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { Avatar } from '../../components/avatar/avatar';
 import { DatePipe } from '@angular/common';
 import { GroupContext } from '../../services/group-context';
@@ -24,6 +24,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   templateUrl: './group-overview.html',
 })
 export class GroupOverview implements OnInit {
+  private destroyRef = inject(DestroyRef);
   private groupContext = inject(GroupContext);
   private gameService = inject(Game);
   private router = inject(Router);
@@ -51,7 +52,7 @@ export class GroupOverview implements OnInit {
   protected isMakingDistribution = signal<boolean>(false);
 
   constructor() {
-    interval(1000).pipe(takeUntilDestroyed()).subscribe(() => this.now.set(Date.now()));
+    interval(1000).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.now.set(Date.now()));
     effect(() => {
       if (this.isSelectedGifters()) {
         this.getWhoGiftTo();
