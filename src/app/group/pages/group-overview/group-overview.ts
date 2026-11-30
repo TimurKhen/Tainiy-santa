@@ -13,6 +13,9 @@ import { Skeleton } from './skeleton/skeleton';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { MatRippleModule } from '@angular/material/core';
 import { EditWishlist } from './edit-wishlist/edit-wishlist';
+import { TypeDateService } from '../../../groups/group-preview/type-date-service';
+import { interval } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [Avatar, DatePipe, RouterLink, Nickname, Header, Skeleton, MatRippleModule, EditWishlist],
@@ -27,6 +30,8 @@ export class GroupOverview implements OnInit {
   private backButtonService = inject(BackButton);
   private tgService = inject(Telegram);
   private clipboard = inject(Clipboard);
+  private typeDateService = inject(TypeDateService);
+  private now = signal(Date.now());
 
   whoGiftTo = signal<MeResponse | null>(null);
   today = signal<Date>(new Date());
@@ -34,6 +39,10 @@ export class GroupOverview implements OnInit {
   removingIds = signal<Set<number>>(new Set());
   gameData = this.groupContext.gameData;
   isSelectedGifters = computed(() => this.gameData()?.is_selected_gifters);
+  isEnded = computed(() => {
+    const game = this.gameData();
+    return !!game && this.typeDateService.isGroupEnded(game, new Date(this.now()));
+  });
   isOwner = this.groupContext.isOwner;
   currentUserId = this.tgService.user.id;
   currentUserWishlist = computed(() =>
@@ -42,6 +51,7 @@ export class GroupOverview implements OnInit {
   protected isMakingDistribution = signal<boolean>(false);
 
   constructor() {
+    interval(1000).pipe(takeUntilDestroyed()).subscribe(() => this.now.set(Date.now()));
     effect(() => {
       if (this.isSelectedGifters()) {
         this.getWhoGiftTo();
