@@ -62,6 +62,14 @@ export class Game {
     return this.http.put(`${this.apiUrl}/update`, payload);
   }
 
+  saveWishlist(groupId: number, userId: number, wishlist: string) {
+    return this.http.post(`${this.apiUrl}/wishlist`, {
+      group_id: groupId,
+      user_id: userId,
+      wishlist,
+    });
+  }
+
   deleteGame(id: number) {
     return this.http.delete(`${this.apiUrl}/delete/${id}`);
   }
