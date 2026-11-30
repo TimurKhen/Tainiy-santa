@@ -1,0 +1,82 @@
+@import "tgColors";
+@import "container";
+
+.wishlist {
+  @include tg-block;
+  box-sizing: border-box;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  .wishlist-heading,
+  .editor-footer,
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .wishlist-heading strong {
+    font-size: 0.95rem;
+  }
+
+  button {
+    border: 0;
+    border-radius: 12px;
+    padding: 0.5rem 0.8rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $tg-text-color;
+    cursor: pointer;
+  }
+
+  .edit,
+  .ok {
+    background: $tg-accent-text-color;
+  }
+
+  .no {
+    background: $tg-destructive-text-color;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .wishlist-value {
+    margin: 0;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .wishlist-value.empty,
+  .editor-footer > span {
+    color: $tg-subtitle-text-color;
+    font-size: 0.8rem;
+  }
+
+  textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-height: 5.5rem;
+    resize: vertical;
+    outline: none;
+    border: none;
+    border-radius: 12px;
+    padding: 0.7rem 0.8rem;
+    font: inherit;
+    font-size: inherit;
+    line-height: 1.4;
+    color: $tg-text-color !important;
+    background: $tg-section-bg-color;
+  }
+
+  .editor-footer {
+    margin-top: 0.5rem;
+  }
+}
