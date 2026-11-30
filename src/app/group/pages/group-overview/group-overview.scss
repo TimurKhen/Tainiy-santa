@@ -48,7 +48,6 @@
     .info {
       display: flex;
       flex-direction: column;
-      //justify-content: space-between;
       gap: 0.8rem;
 
       p {
@@ -68,6 +67,22 @@
       app-nickname {
         font-size: large;
         font-weight: bold;
+      }
+    }
+
+    .recipient-wishlist {
+      max-width: 100%;
+
+      strong {
+        font-size: 0.85rem;
+      }
+
+      p {
+        display: block;
+        height: auto;
+        margin: 0.35rem 0 0;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
       }
     }
   }
@@ -161,7 +176,6 @@
     align-items: center;
     gap: 1rem;
 
-
     .members-header {
       width: 90%;
       display: flex;
@@ -222,7 +236,6 @@
       }
     }
   }
-
 }
 
 :root.tg-light .exit-icon,
@@ -250,10 +263,8 @@ html.tg-light .exit-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    //font-size: 17px;
     font-weight: 600;
     text-decoration: none;
-    //border: none;
     outline: none;
     text-fit: grow;
     max-width: 100%;
@@ -269,7 +280,6 @@ html.tg-light .exit-icon {
     color: rgb(255, 255, 255);
   }
 }
-
 
 .enter {animation: show-animation 0.8s ease-out;}
 
