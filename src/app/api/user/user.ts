@@ -9,6 +9,7 @@ export interface MeResponse {
   last_name: string;
   username: string;
   photo_url: string;
+  wishlist?: string | null;
   groups: Group[];
 }
 
