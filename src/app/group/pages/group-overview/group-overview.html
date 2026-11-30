@@ -16,6 +16,13 @@
       </div>
     }
 
+    <app-edit-wishlist
+      [groupId]="data.id"
+      [userId]="currentUserId"
+      [valueInput]="currentUserWishlist()"
+      (valueChange)="onWishlistSaved($event)"
+    />
+
     @if (isSelectedGifters()) {
       @if (whoGiftTo(); as giftingTo) {
         <div class="giftTo">
@@ -26,6 +33,12 @@
               <p><img src="tgGifs/gift.webp"> Вы дарите подарок:</p>
             }
             <app-nickname [value]="giftingTo.first_name + ' ' + giftingTo.last_name" />
+            @if (giftingTo.wishlist?.trim()) {
+              <div class="recipient-wishlist">
+                <strong>🎁 Вишлист</strong>
+                <p>{{ giftingTo.wishlist }}</p>
+              </div>
+            }
           </div>
           <div class="avatar"><img [src]="giftingTo.photo_url" [alt]="giftingTo.first_name"></div>
         </div>
