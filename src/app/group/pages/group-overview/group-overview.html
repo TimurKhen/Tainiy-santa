@@ -4,13 +4,13 @@
       [name]="data.name"
       [money]="data.money"
       [icon]="setGroupIcon(data.icon)"
-      [canExit]="!isOwner() && !isSelectedGifters() || data.is_ended"
+      [canExit]="!isOwner() && !isSelectedGifters() || isEnded()"
       (exit)="onExit()" />
 
     @if (isOwner()) {
       <div class="owner-buttons">
         <span class="owner">👑 Вы организатор</span>
-        @if (!data.is_ended) {
+        @if (!isEnded()) {
           <button matRipple type="button" class="settings" routerLink="./settings">⚙️ Изменить настройки игры</button>
         }
       </div>
@@ -27,7 +27,7 @@
       @if (whoGiftTo(); as giftingTo) {
         <div class="giftTo">
           <div class="info">
-            @if (data.is_ended) {
+            @if (isEnded()) {
               <p><img src="tgGifs/gift.webp"> Вы дарили подарок:</p>
             } @else {
               <p><img src="tgGifs/gift.webp"> Вы дарите подарок:</p>
@@ -63,11 +63,11 @@
         <p class="date">{{ data.distribution_date | date:"d MMM yyyy, HH:mm":"":"ru" }}</p>
       </span>
       <hr>
-      <span class="date-object" [class.happened]="data.is_ended">
+      <span class="date-object" [class.happened]="isEnded()">
         <div class="info"><div class="icon swap-icon">🎁</div><p>Обмен</p></div>
         <p class="date">{{ data.swap_date | date:"d MMM yyyy, HH:mm":"":"ru" }}</p>
       </span>
-      @if (getDate(data.swap_date) <= today()) {
+      @if (isEnded()) {
         <hr>
         <span class="date-object" animate.enter="enter">
           <div class="info"><div class="icon swap-icon">🎉</div><p>Ждём вас в следующем году</p></div>
@@ -85,7 +85,7 @@
           <div class="member-row" [class.removing]="isRemoving(member.id)">
             <app-avatar
               [currentUserId]="currentUserId"
-              [isOwner]="isOwner() && !isSelectedGifters() && !data.is_ended"
+              [isOwner]="isOwner() && !isSelectedGifters() && !isEnded()"
               [user]="member"
               [isOpen]="activeMemberId() === member.id"
               (toggle)="onToggleMemberMenu(member.id)"
