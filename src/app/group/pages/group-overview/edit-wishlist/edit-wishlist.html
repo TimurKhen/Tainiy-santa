@@ -1,35 +1,49 @@
 <section class="wishlist">
   <div class="wishlist-heading">
     <strong>🎁 Мой вишлист</strong>
+
     @if (!isEditing()) {
-      <button type="button" class="edit" (click)="edit()">
-        {{ value().trim() ? 'Изменить' : 'Добавить' }}
+      <button type="button" matRipple class="edit" (click)="edit()">
+        @if (value().trim()) {
+          <span class="label" animate.enter="label-enter" animate.leave="label-leave">
+            Изменить
+          </span>
+        } @else {
+          <span class="label" animate.enter="label-enter" animate.leave="label-leave">
+            Добавить
+          </span>
+        }
       </button>
     }
   </div>
 
   @if (isEditing()) {
-    <div class="editor">
-      <textarea
-        #textareaElement
-        [(ngModel)]="value"
-        maxlength="150"
-        rows="3"
-        placeholder="Что ты хотел(а) бы получить?"
-        (focus)="scrollToCenter($event)"
-      ></textarea>
-      <div class="editor-footer">
-        <span>{{ value().length }}/150</span>
-        <div class="actions">
-          <button type="button" class="no" (click)="cancel($event)">Отмена</button>
-          <button type="button" class="ok" [disabled]="isSaving()" (click)="save($event)">
-            {{ isSaving() ? 'Сохранение…' : 'Сохранить' }}
-          </button>
+    <div class="editor" animate.enter="editor-enter" animate.leave="editor-leave">
+      <div class="editor-inner">
+        <textarea
+          #textareaElement
+          [(ngModel)]="value"
+          maxlength="150"
+          rows="3"
+          placeholder="Что ты хотел(а) бы получить?"
+          (focus)="scrollToCenter($event)"
+        ></textarea>
+        <div class="editor-footer">
+          <span>{{ value().length }}/150</span>
+          <div class="actions">
+            <button type="button" class="no" matRipple (click)="cancel($event)">Отмена</button>
+            <button type="button" class="ok" matRipple [disabled]="isSaving()" (click)="save($event)">
+              {{ isSaving() ? 'Сохранение…' : 'Сохранить' }}
+            </button>
+          </div>
         </div>
       </div>
     </div>
   } @else {
-    <p class="wishlist-value" [class.empty]="!value().trim()">
+    <p
+      class="wishlist-value"
+      [class.empty]="!value().trim()"
+    >
       {{ value().trim() || 'Пока ничего не указано' }}
     </p>
   }

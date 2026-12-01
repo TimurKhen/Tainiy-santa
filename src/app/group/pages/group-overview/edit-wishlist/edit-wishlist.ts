@@ -2,10 +2,11 @@ import { Component, ElementRef, inject, input, output, signal, viewChild, effect
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { Game } from '../../../../api/games/game';
+import { MatRipple } from '@angular/material/core';
 
 @Component({
   selector: 'app-edit-wishlist',
-  imports: [FormsModule],
+  imports: [FormsModule, MatRipple],
   templateUrl: './edit-wishlist.html',
   styleUrl: './edit-wishlist.scss',
 })
@@ -49,7 +50,8 @@ export class EditWishlist {
     this.value.set(wishlist);
     this.isSaving.set(true);
 
-    this.gameService.saveWishlist(this.groupId(), this.userId(), wishlist)
+    this.gameService
+      .saveWishlist(this.groupId(), this.userId(), wishlist)
       .pipe(finalize(() => this.isSaving.set(false)))
       .subscribe({
         next: () => {

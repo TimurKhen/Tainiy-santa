@@ -2,9 +2,16 @@ import { Service } from '@angular/core';
 
 @Service()
 export class BackButton {
-  private backButton = window.Telegram.WebApp.BackButton;
+  private backButton: any;
+  private tg = (window as any).Telegram?.WebApp;
 
-  constructor() {}
+  constructor() {
+    if (this.tg) {
+      this.tg.BackButton.show();
+    } else {
+      console.warn('Telegram WebApp script not detected.');
+    }
+  }
 
   get isVisible(): boolean {
     return this.backButton?.isVisible ?? false;
