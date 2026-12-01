@@ -16,12 +16,14 @@
       </div>
     }
 
-    <app-edit-wishlist
-      [groupId]="data.id"
-      [userId]="currentUserId"
-      [valueInput]="currentUserWishlist()"
-      (valueChange)="onWishlistSaved($event)"
-    />
+    @if (!isEnded()) {
+      <app-edit-wishlist
+        [groupId]="data.id"
+        [userId]="currentUserId"
+        [valueInput]="currentUserWishlist()"
+        (valueChange)="onWishlistSaved($event)"
+      />
+    }
 
     @if (isSelectedGifters()) {
       @if (whoGiftTo(); as giftingTo) {
@@ -58,7 +60,7 @@
     </div>
 
     <div class="dates">
-      <span class="date-object" [class.happened]="data.is_selected_gifters">
+      <span class="date-object" [class.happened]="data.is_selected_gifters || isEnded()">
         <div class="info"><div class="icon distribution-icon">🎲</div><p>Распределение</p></div>
         <p class="date">{{ data.distribution_date | date:"d MMM yyyy, HH:mm":"":"ru" }}</p>
       </span>
