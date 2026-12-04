@@ -43,28 +43,27 @@
 
     <hr>
 
+<!--    <div class="input-zone" (click)="$event.stopPropagation()">-->
+<!--      <div class="text">-->
+<!--        <p>🕐</p>-->
+<!--        <h3>Время жеребьёвки</h3>-->
+<!--      </div>-->
 
-    <div class="input-zone" (click)="$event.stopPropagation()">
-      <div class="text">
-        <p>🕐</p>
-        <h3>Время жеребьёвки</h3>
-      </div>
+<!--      <p>{{ firstTime() }}</p>-->
 
-      <p>{{ firstTime() }}</p>
+<!--      <input-->
+<!--        #firstTimePicker-->
+<!--        type="time"-->
+<!--        class="native-time"-->
+<!--        [disabled]="firstLocked()"-->
+<!--        [ngModel]="firstTime()"-->
+<!--        (ngModelChange)="firstTime.set($event)"-->
+<!--        (click)="openPicker(firstTimePicker)"-->
+<!--        aria-label="Время жеребьёвки"-->
+<!--      />-->
+<!--    </div>-->
 
-      <input
-        #firstTimePicker
-        type="time"
-        class="native-time"
-        [disabled]="firstLocked()"
-        [ngModel]="firstTime()"
-        (ngModelChange)="firstTime.set($event)"
-        (click)="openPicker(firstTimePicker)"
-        aria-label="Время жеребьёвки"
-      />
-    </div>
-
-    <hr>
+<!--    <hr>-->
 
     <div class="input-zone" (click)="$event.stopPropagation()">
       <div class="text">
@@ -88,27 +87,27 @@
 
     </div>
 
-    <hr>
+<!--    <hr>-->
 
-    <div class="input-zone" (click)="$event.stopPropagation()">
-      <div class="text">
-        <p>🕐</p>
-        <h3>Время обмена</h3>
-      </div>
+<!--    <div class="input-zone" (click)="$event.stopPropagation()">-->
+<!--      <div class="text">-->
+<!--        <p>🕐</p>-->
+<!--        <h3>Время обмена</h3>-->
+<!--      </div>-->
 
-      <p>{{ secondTime() }}</p>
+<!--      <p>{{ secondTime() }}</p>-->
 
-      <input
-        #secondTimePicker
-        type="time"
-        class="native-time"
-        [disabled]="secondLocked()"
-        [ngModel]="secondTime()"
-        (ngModelChange)="secondTime.set($event)"
-        (click)="openPicker(secondTimePicker)"
-        aria-label="Время обмена"
-      >
-    </div>
+<!--      <input-->
+<!--        #secondTimePicker-->
+<!--        type="time"-->
+<!--        class="native-time"-->
+<!--        [disabled]="secondLocked()"-->
+<!--        [ngModel]="secondTime()"-->
+<!--        (ngModelChange)="secondTime.set($event)"-->
+<!--        (click)="openPicker(secondTimePicker)"-->
+<!--        aria-label="Время обмена"-->
+<!--      >-->
+<!--    </div>-->
 
     <div class="actions">
       <button

@@ -14,8 +14,8 @@ export default class Dates {
 
   distributionDate = model<string | null>(null);
   swapDate = model<string | null>(null);
-  distributionTime = model('06:00');
-  swapTime = model('18:00');
+  distributionTime = model('00:00');
+  swapTime = model('00:00');
 
   minDistributionDate = signal<string>(this.addDaysToLocalDate(new Date(), 1));
   maxDistributionDate = computed<string | null>(() => this.swapDate() || null);

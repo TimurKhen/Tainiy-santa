@@ -62,12 +62,12 @@
     <div class="dates">
       <span class="date-object" [class.happened]="data.is_selected_gifters || isEnded()">
         <div class="info"><div class="icon distribution-icon">🎲</div><p>Распределение</p></div>
-        <p class="date">{{ data.distribution_date | date:"d MMM yyyy, HH:mm":"":"ru" }}</p>
+        <p class="date">{{ data.distribution_date | date:"d MMM yyyy":"":"ru" }}</p>
       </span>
       <hr>
       <span class="date-object" [class.happened]="isEnded()">
         <div class="info"><div class="icon swap-icon">🎁</div><p>Обмен</p></div>
-        <p class="date">{{ data.swap_date | date:"d MMM yyyy, HH:mm":"":"ru" }}</p>
+        <p class="date">{{ data.swap_date | date:"d MMM yyyy":"":"ru" }}</p>
       </span>
       @if (isEnded()) {
         <hr>

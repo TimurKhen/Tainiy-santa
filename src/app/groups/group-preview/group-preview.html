@@ -37,7 +37,7 @@
       <span class="badge date-badge" [class]="typeDate.type">
         <span>
           @if (typeDate.type == 't') {
-            Обмен сегодня в {{ typeDate.date | date:'HH:mm' }}
+            Обмен сегодня!
           } @else if (typeDate.type == 'd') {
             Жеребьёвка {{ typeDate.date | date:'mediumDate' }}
           } @else if (typeDate.type == 's') {

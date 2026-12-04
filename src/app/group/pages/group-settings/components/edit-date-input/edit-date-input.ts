@@ -58,8 +58,8 @@ export class EditDateInput {
   isEditing = signal(false);
   protected firstValue = linkedSignal(() => normalizeIso(this.first().value));
   protected secondValue = linkedSignal(() => normalizeIso(this.second().value));
-  protected firstTime = linkedSignal(() => normalizeTime(this.first().value, '12:00'));
-  protected secondTime = linkedSignal(() => normalizeTime(this.second().value, '18:00'));
+  protected firstTime = linkedSignal(() => normalizeTime(this.first().value, '00:00'));
+  protected secondTime = linkedSignal(() => normalizeTime(this.second().value, '00:00'));
 
   protected today = signal(toIso(new Date()));
   protected tomorrow = computed(() => addDays(this.today(), 1));
