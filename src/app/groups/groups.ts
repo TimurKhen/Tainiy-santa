@@ -39,8 +39,6 @@ export class Groups implements OnInit {
   isLoading = this.groupsResource.isLoading;
   hasError = computed(() => !this.isLoading() && !!this.groupsResource.error());
 
-  // Retry periodically while the API is unavailable so the page recovers
-  // automatically when the server comes back online.
   private retryOnError = effect((onCleanup) => {
     if (!this.hasError()) return;
 
@@ -50,7 +48,6 @@ export class Groups implements OnInit {
 
     onCleanup(() => subscription.unsubscribe());
   });
-  // hasError = computed(() => true);
   private groupsList = computed(() =>
     this.groupsResource.hasValue() ? this.groupsResource.value() : [],
   );
