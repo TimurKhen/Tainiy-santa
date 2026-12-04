@@ -1,9 +1,13 @@
-import { Component, DOCUMENT, inject, OnDestroy, OnInit, Renderer2 } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, DestroyRef, DOCUMENT, inject, OnInit, Renderer2 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Location } from '@angular/common';
+import { filter } from 'rxjs';
 import { Telegram } from './telegram/telegram';
 import { BackButton } from './telegram/backButton/back-button';
-import { Location } from '@angular/common';
 import { UserService } from './api/user/user';
+
+const HOME_URL = '/'; // change to '/home' etc. if '/' redirects
 
 @Component({
   selector: 'app-root',
@@ -11,52 +15,84 @@ import { UserService } from './api/user/user';
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App implements OnInit, OnDestroy {
-  private boundHandler = this.handleBackButton.bind(this);
-
+export class App implements OnInit {
   private tgService = inject(Telegram);
-  private backButtonService = inject(BackButton);
+  private backButton = inject(BackButton);
+  private router = inject(Router);
   private location = inject(Location);
   private renderer = inject(Renderer2);
   private document = inject(DOCUMENT);
   private userService = inject(UserService);
+  private destroyRef = inject(DestroyRef);
+
+  private backHandler = () => this.goBack();
   private themeHandler = () => this.applyTheme();
+
+  constructor() {
+    this.router.events
+      .pipe(
+        filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => {
+        if (this.currentRoute().backTo) {
+          this.backButton.show();
+        } else {
+          this.backButton.hide();
+        }
+      });
+  }
+
+  private currentRoute() {
+    let route = this.router.routerState.snapshot.root;
+    let params = { ...route.params };
+
+    while (route.firstChild) {
+      route = route.firstChild;
+      params = { ...params, ...route.params };
+    }
+
+    return { backTo: route.data['backTo'] as string | undefined, params };
+  }
 
   ngOnInit() {
     this.tgService.ready();
     this.tgService.expand();
-    if (this.tgService.tg !== null) {
-      this.tgService.tg.requestFullscreen();
-      this.tgService.tg.lockOrientation();
-      this.tgService.tg.disableVerticalSwipes();
-    }
-    this.userService.getMe().subscribe()
+    this.userService.getMe().subscribe();
 
-    if (this.tgService.isAvailable) {
-      this.backButtonService.onClick(this.boundHandler);
-      this.tgService.tg.onEvent('themeChanged', this.themeHandler);
+    if (!this.tgService.isAvailable) return;
+    const tg = this.tgService.tg;
+
+    this.backButton.onClick(this.backHandler);
+    tg.onEvent('themeChanged', this.themeHandler);
+    this.applyTheme();
+
+    if (tg.isVersionAtLeast('7.7')) {
+      tg.disableVerticalSwipes();
     }
+    if (tg.isVersionAtLeast('8.0')) {
+      tg.requestFullscreen();
+      tg.lockOrientation();
+    }
+
+    this.destroyRef.onDestroy(() => {
+      this.backButton.offClick(this.backHandler);
+      tg.offEvent('themeChanged', this.themeHandler);
+    });
   }
 
-  ngOnDestroy() {
-    if (this.tgService.isAvailable) {
-      this.backButtonService.offClick(this.boundHandler);
-      this.tgService.tg.offEvent('themeChanged', this.themeHandler);
-    }
-  }
+  private goBack() {
+    const { backTo, params } = this.currentRoute();
+    if (!backTo) return;
 
-  private handleBackButton() {
-    this.location.back();
+    const url = backTo.replace(/:(\w+)/g, (_, key) => params[key]);
+    this.router.navigateByUrl(url, { replaceUrl: true });
   }
 
   private applyTheme() {
-    if (this.tgService.isAvailable) {
-      const scheme = this.tgService.tg.colorScheme;
-      const root = this.document.documentElement;
-
-      this.renderer.removeClass(root, 'tg-light');
-      this.renderer.removeClass(root, 'tg-dark');
-      this.renderer.addClass(root, `tg-${scheme}`);
-    }
+    const root = this.document.documentElement;
+    this.renderer.removeClass(root, 'tg-light');
+    this.renderer.removeClass(root, 'tg-dark');
+    this.renderer.addClass(root, `tg-${this.tgService.tg.colorScheme}`);
   }
 }

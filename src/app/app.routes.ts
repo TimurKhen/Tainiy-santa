@@ -6,28 +6,15 @@ import { GroupOverview } from './group/pages/group-overview/group-overview';
 import { GroupSettings } from './group/pages/group-settings/group-settings';
 
 export const routes: Routes = [
-  {
-    path: '',
-    component: Groups,
-  },
-  {
-    path: 'create',
-    component: CreateGroup,
-  },
+  { path: '', component: Groups },
+  { path: 'create', component: CreateGroup, data: { backTo: '/' } },
   {
     path: 'group/:id',
     component: GroupC,
     children: [
-      {
-        path: '',
-        component: GroupOverview,
-        pathMatch: 'full'
-      },
-      {
-        path: 'settings',
-        component: GroupSettings,
-      },
+      { path: '', component: GroupOverview, data: { backTo: '/' } },
+      { path: 'settings', component: GroupSettings, data: { backTo: '/group/:id' } },
     ],
   },
-  { path: '**', component: Groups },
+  { path: '**', redirectTo: '' },
 ];
