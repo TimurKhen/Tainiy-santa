@@ -47,7 +47,7 @@ export class GroupOverview implements OnInit {
   isOwner = this.groupContext.isOwner;
   currentUserId = this.tgService.user.id;
   currentUserWishlist = computed(() =>
-    this.gameData()?.users?.find((user) => user.id === this.currentUserId)?.wishlist ?? '',
+    this.gameData()?.wishlist ?? '',
   );
   protected isMakingDistribution = signal<boolean>(false);
 

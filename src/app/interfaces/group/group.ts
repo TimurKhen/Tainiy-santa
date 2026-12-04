@@ -12,5 +12,6 @@ export interface Group {
   is_ended: boolean;
   icon: string;
   users: MeResponse[];
+  wishlist: string;
   recipient: MeResponse | null;
 }

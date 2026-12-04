@@ -66,7 +66,7 @@ export class Game {
     return this.http.post(`${this.apiUrl}/wishlist`, {
       group_id: groupId,
       user_id: userId,
-      wishlist,
+      text: wishlist,
     });
   }
 

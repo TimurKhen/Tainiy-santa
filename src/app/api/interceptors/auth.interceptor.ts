@@ -17,7 +17,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   } else {
     const modifiedReq = req.clone({
       setHeaders: {
-        Authorization: `tma auth_date=1796132797&user=%7B%22id%22%3A123456789%2C%22first_name%22%3A%22John%22%2C%22last_name%22%3A%22%22%2C%22username%22%3A%22grr%22%2C%22photo_url%22%3A%22bvbgfb%22%7D&hash=e3cc531969e2d28bcfefc1913f4e881a434e3440a0c7d4a9eb6a664dc511c330`,
+        Authorization: `tma auth_date=1796410558&user=%7B%22id%22%3A123456789%2C%22first_name%22%3A%22John%22%2C%22last_name%22%3A%22%22%2C%22username%22%3A%22grr%22%2C%22photo_url%22%3A%22bvbgfb%22%7D&hash=8ce4bdfe6eaaf4c17d81e9e3c206017cda05064b325973d5618777c83766bc89`,
       },
     });
     return next(modifiedReq);
