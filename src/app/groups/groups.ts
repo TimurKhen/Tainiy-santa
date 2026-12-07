@@ -36,7 +36,7 @@ export class Groups implements OnInit {
   }
 
   groupsResource = rxResource({
-    stream: () => this.gameService.getGames().pipe(timeout({ each: 8000 })),
+    stream: () => this.gameService.getGames().pipe(timeout({ each: 60000 })),
   });
 
   errorMessage = computed(() => {
@@ -44,7 +44,7 @@ export class Groups implements OnInit {
     if (!err) return null;
 
     if (err instanceof TimeoutError) {
-      return 'Сервер не ответил за 8 секунд (Timeout).';
+      return 'Сервер не ответил за 60 секунд (Timeout).';
     }
 
     if (err instanceof HttpErrorResponse) {

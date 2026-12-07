@@ -24,7 +24,7 @@ export class UserService {
 
   getGroups(): Observable<Group[]> {
     return this.getMe().pipe(
-      timeout({ each: 8000 }),
+      timeout({ each: 60000 }),
       map((response) => response?.groups ?? []),
     );
   }
