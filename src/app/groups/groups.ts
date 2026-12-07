@@ -44,7 +44,7 @@ export class Groups implements OnInit {
     if (!err) return null;
 
     if (err instanceof TimeoutError) {
-      return 'Сервер не ответил за 60 секунд (Timeout).';
+      return 'Сервер не ответил за 8 секунд (Timeout).';
     }
 
     if (err instanceof HttpErrorResponse) {
