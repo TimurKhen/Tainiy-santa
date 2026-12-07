@@ -27,10 +27,22 @@
   <div class="no-groups server-offline">
     <img src="tgSvg/nonoice.svg" alt="" />
     <h2>Сервер недоступен</h2>
-    <p>Не удалось загрузить игры. Попробуйте позже.</p>
-    <button matRipple class="retry" type="button" (click)="retry()">Повторить</button>
+
+    <!-- Вывод точного сообщения с бэкенда -->
+    <p>{{ errorMessage() }}</p>
+
+    <button
+      matRipple
+      class="retry"
+      type="button"
+      [disabled]="isRetrying()"
+      (click)="retry()"
+    >
+      {{ isRetrying() ? 'Подключение...' : 'Повторить' }}
+    </button>
   </div>
 </ng-template>
+
 
 <div class="container">
   @if (isLoading()) {

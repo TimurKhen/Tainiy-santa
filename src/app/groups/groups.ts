@@ -8,9 +8,10 @@ import { Game } from '../api/games/game';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { NgTemplateOutlet } from '@angular/common';
 import { MatRipple } from '@angular/material/core';
-import { interval, timeout, timer } from 'rxjs';
+import { interval, timeout, TimeoutError, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TypeDateService } from './group-preview/type-date-service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   imports: [GroupPreview, GroupPlaceholder, GroupsHeader, RouterLink, NgTemplateOutlet, MatRipple],
@@ -29,11 +30,42 @@ export class Groups implements OnInit {
 
   ngOnInit() {
     this.backButton.hide();
-    interval(1000).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.now.set(Date.now()));
+    interval(1000)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.now.set(Date.now()));
   }
 
-  private groupsResource = rxResource({
+  groupsResource = rxResource({
     stream: () => this.gameService.getGames().pipe(timeout({ each: 8000 })),
+  });
+
+  errorMessage = computed(() => {
+    const err = this.groupsResource.error();
+    if (!err) return null;
+
+    if (err instanceof TimeoutError) {
+      return 'Сервер не ответил за 8 секунд (Timeout).';
+    }
+
+    if (err instanceof HttpErrorResponse) {
+      if (err.status === 0) {
+        return 'Нет соединения с сервером (Status 0).';
+      }
+
+      if (err.error && typeof err.error === 'object') {
+        return (
+          err.error.message || err.error.detail || err.error.error || JSON.stringify(err.error) // покажет весь JSON, если поля называются иначе
+        );
+      }
+
+      if (typeof err.error === 'string' && err.error.trim().length > 0) {
+        return err.error;
+      }
+
+      return `Ошибка сервера: ${err.status} ${err.statusText}`;
+    }
+
+    return err instanceof Error ? err.message : String(err);
   });
 
   isLoading = this.groupsResource.isLoading;
