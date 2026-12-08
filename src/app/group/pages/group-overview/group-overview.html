@@ -34,7 +34,7 @@
             } @else {
               <p><img src="tgGifs/gift.webp"> Вы дарите подарок:</p>
             }
-            <app-nickname [value]="giftingTo.first_name + ' ' + giftingTo.last_name" />
+            <app-nickname [value]="giftingTo.first_name + ' ' + giftingTo.last_name" [username]="giftingTo.username" />
             @if (giftingTo.wishlist?.trim()) {
               <div class="recipient-wishlist">
                 <strong>🎁 Вишлист</strong>

@@ -2,12 +2,14 @@ import {
   afterRenderEffect,
   Component,
   ElementRef,
+  inject,
   input,
   OnDestroy,
   signal,
   viewChild,
 } from '@angular/core';
 import { InvisibleRemoverPipe } from '../../pipes/invisibleRemover/invisible-remover-pipe';
+import { Telegram } from '../../telegram/telegram';
 
 @Component({
   imports: [InvisibleRemoverPipe],
@@ -17,15 +19,14 @@ import { InvisibleRemoverPipe } from '../../pipes/invisibleRemover/invisible-rem
 })
 export class Nickname implements OnDestroy {
   value = input.required<string | null | undefined>();
+  username = input<string>('');
   align = input<'left' | 'right'>('left');
-
-  private viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
-  private text = viewChild.required<ElementRef<HTMLElement>>('text');
-
   overflow = signal(false);
   shift = signal(0);
   duration = signal(0);
-
+  private tgService = inject(Telegram);
+  private viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
+  private text = viewChild.required<ElementRef<HTMLElement>>('text');
   private resizeObserver?: ResizeObserver;
 
   constructor() {
@@ -42,6 +43,23 @@ export class Nickname implements OnDestroy {
     });
   }
 
+  ngOnDestroy() {
+    this.resizeObserver?.disconnect();
+  }
+
+  openTelegramProfile(event: MouseEvent) {
+    if (!this.username()) return;
+
+    event.preventDefault();
+
+    const url = `https://t.me/${this.username()}`;
+    if (this.tgService.webApp === null) {
+      window.open(url, '_blank');
+    } else {
+      this.tgService.tg.openTelegramLink(url);
+    }
+  }
+
   private measure() {
     const viewportEl = this.viewport().nativeElement;
     const textEl = this.text().nativeElement;
@@ -53,9 +71,5 @@ export class Nickname implements OnDestroy {
     this.overflow.set(distance > 0);
     this.shift.set(distance);
     this.duration.set(distance / 40 + 3);
-  }
-
-  ngOnDestroy() {
-    this.resizeObserver?.disconnect();
   }
 }

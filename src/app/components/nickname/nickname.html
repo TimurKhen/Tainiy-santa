@@ -4,6 +4,7 @@
   [class.align-right]="align() === 'right'"
 >
   <span
+    (click)="openTelegramProfile($event)"
     class="text"
     #text
     [class.scrolling]="overflow()"

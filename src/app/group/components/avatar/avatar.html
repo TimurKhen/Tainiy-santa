@@ -20,7 +20,7 @@
 
     <div class="content-slot">
       <p class="name" [class.hidden]="isOpen() && isOwner()">
-        <app-nickname [value]="fullName()" />
+        <app-nickname [value]="fullName()" [username]="u.username" />
       </p>
 
       @if (isOwner() && !isCurrentUser()) {
