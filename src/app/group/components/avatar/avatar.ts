@@ -1,8 +1,6 @@
 import { Component, input, inject, OnInit, output, computed, signal } from '@angular/core';
 import { MeResponse } from '../../../api/user/user';
 import { Nickname } from '../../../components/nickname/nickname';
-import { BackButton } from '../../../telegram/backButton/back-button';
-import { Telegram } from '../../../telegram/telegram';
 
 const AVATAR_COLORS = [
   '#e17076',
@@ -23,7 +21,7 @@ const AVATAR_COLORS = [
 })
 export class Avatar {
   currentUserId = input.required<number>();
-  user = input.required<any>();
+  user = input.required<MeResponse>();
   isOwner = input<boolean>(false);
   isOpen = input<boolean>(false);
 
