@@ -44,7 +44,7 @@ export class Groups implements OnInit {
     if (!err) return null;
 
     if (err instanceof TimeoutError) {
-      return 'Сервер не ответил за 8 секунд (Timeout).';
+      return 'Сервер не ответил за 60 секунд (Timeout).';
     }
 
     if (err instanceof HttpErrorResponse) {
@@ -54,7 +54,7 @@ export class Groups implements OnInit {
 
       if (err.error && typeof err.error === 'object') {
         return (
-          err.error.message || err.error.detail || err.error.error || JSON.stringify(err.error) // покажет весь JSON, если поля называются иначе
+          err.error.message || err.error.detail || err.error.error || JSON.stringify(err.error)
         );
       }
 
