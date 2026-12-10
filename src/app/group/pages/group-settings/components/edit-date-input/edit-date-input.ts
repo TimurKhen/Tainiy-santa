@@ -24,11 +24,6 @@ const normalizeIso = (value: string | null | undefined): string => {
   return parsed ? toIso(parsed) : '';
 };
 
-const normalizeTime = (value: string | null | undefined, fallback: string): string => {
-  const parsed = value ? parseLocalDate(value) : null;
-  return parsed ? `${pad(parsed.getHours())}:${pad(parsed.getMinutes())}` : fallback;
-};
-
 const addDays = (iso: string, days: number): string => {
   if (!iso) return '';
   const [year, month, day] = iso.split('-').map(Number);
@@ -36,10 +31,10 @@ const addDays = (iso: string, days: number): string => {
   return toIso(date);
 };
 
-const toDateTimeIso = (date: string, time: string): string => {
+// Noon keeps the calendar day unchanged after conversion to UTC.
+const toNoonIso = (date: string): string => {
   const [year, month, day] = date.split('-').map(Number);
-  const [hours, minutes] = time.split(':').map(Number);
-  return new Date(year, month - 1, day, hours, minutes).toISOString();
+  return new Date(year, month - 1, day, 12).toISOString();
 };
 
 @Component({
@@ -58,8 +53,6 @@ export class EditDateInput {
   isEditing = signal(false);
   protected firstValue = linkedSignal(() => normalizeIso(this.first().value));
   protected secondValue = linkedSignal(() => normalizeIso(this.second().value));
-  protected firstTime = linkedSignal(() => normalizeTime(this.first().value, '00:00'));
-  protected secondTime = linkedSignal(() => normalizeTime(this.second().value, '00:00'));
 
   protected today = signal(toIso(new Date()));
   protected tomorrow = computed(() => addDays(this.today(), 1));
@@ -93,13 +86,7 @@ export class EditDateInput {
   protected isValid = computed(() => {
     const first = this.firstValue();
     const second = this.secondValue();
-    if (
-      !first ||
-      !second ||
-      second < first ||
-      (second === first && this.secondTime() <= this.firstTime())
-    )
-      return false;
+    if (!first || !second || second <= first) return false;
     const minF = this.minFirst();
     const maxF = this.maxFirst();
     const minS = this.minSecond();
@@ -108,7 +95,7 @@ export class EditDateInput {
     if (maxF && first > maxF) return false;
     if (!this.secondLocked() && minS && second < minS) return false;
     if (maxS && second > maxS) return false;
-    return !!this.firstTime() && !!this.secondTime();
+    return true;
   });
 
   protected changeValue() {
@@ -135,11 +122,11 @@ export class EditDateInput {
     this.valueChange.emit({
       first: {
         ...this.first(),
-        value: toDateTimeIso(this.firstValue(), this.firstTime()),
+        value: this.firstLocked() ? this.first().value : toNoonIso(this.firstValue()),
       },
       second: {
         ...this.second(),
-        value: toDateTimeIso(this.secondValue(), this.secondTime()),
+        value: this.secondLocked() ? this.second().value : toNoonIso(this.secondValue()),
       },
     });
 
@@ -166,7 +153,5 @@ export class EditDateInput {
   private resetDrafts() {
     this.firstValue.set(normalizeIso(this.first().value));
     this.secondValue.set(normalizeIso(this.second().value));
-    this.firstTime.set(normalizeTime(this.first().value, '12:00'));
-    this.secondTime.set(normalizeTime(this.second().value, '18:00'));
   }
 }
