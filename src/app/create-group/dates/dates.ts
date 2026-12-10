@@ -14,8 +14,6 @@ export default class Dates {
 
   distributionDate = model<string | null>(null);
   swapDate = model<string | null>(null);
-  distributionTime = model('12:00');
-  swapTime = model('12:00');
 
   minDistributionDate = signal<string>(this.addDaysToLocalDate(new Date(), 1));
   maxDistributionDate = computed<string | null>(() => this.swapDate() || null);
@@ -35,7 +33,7 @@ export default class Dates {
 
     effect(() => {
       const date = this.distributionDate();
-      const value = date ? this.combineDateAndTime(date, this.distributionTime()) : null;
+      const value = date ? this.toNoonDate(date) : null;
       if (this.distributionControl().value?.getTime() !== value?.getTime()) {
         this.distributionControl().setValue(value);
         this.distributionControl().markAsTouched();
@@ -44,7 +42,7 @@ export default class Dates {
 
     effect(() => {
       const date = this.swapDate();
-      const value = date ? this.combineDateAndTime(date, this.swapTime()) : null;
+      const value = date ? this.toNoonDate(date) : null;
       if (this.swapControl().value?.getTime() !== value?.getTime()) {
         this.swapControl().setValue(value);
         this.swapControl().markAsTouched();
@@ -56,10 +54,10 @@ export default class Dates {
     if (input && 'showPicker' in HTMLInputElement.prototype) input.showPicker();
   }
 
-  private combineDateAndTime(date: string, time: string): Date {
+  // Noon keeps the calendar day unchanged after conversion to UTC.
+  private toNoonDate(date: string): Date {
     const [year, month, day] = date.split('-').map(Number);
-    const [hours, minutes] = time.split(':').map(Number);
-    return new Date(year, month - 1, day, hours, minutes);
+    return new Date(year, month - 1, day, 12);
   }
 
   private parseDateString(dateStr: string): Date {
