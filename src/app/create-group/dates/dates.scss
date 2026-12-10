@@ -23,14 +23,14 @@
         gap: 0.4rem;
       }
 
-      .date, .time {
+      .date {
         position: relative;
         display: flex;
         align-items: center;
         gap: 0.7rem;
       }
 
-      .native-calendar, .native-time {
+      .native-calendar {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -39,18 +39,6 @@
         cursor: pointer;
       }
 
-      .native-time {
-        width: 5.5rem;
-        min-width: 5.5rem;
-        padding: 0.45rem 0.35rem;
-        border: 0;
-        border-radius: 8px;
-        background: $tg-section-bg-color;
-        color: $tg-text-color;
-        font: inherit;
-        text-align: center;
-        color-scheme: dark;
-      }
     }
   }
 }
