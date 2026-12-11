@@ -1,6 +1,8 @@
 import {
   afterRenderEffect,
   Component,
+  computed,
+  effect,
   ElementRef,
   inject,
   input,
@@ -8,11 +10,11 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { InvisibleRemoverPipe } from '../../pipes/invisibleRemover/invisible-remover-pipe';
 import { Telegram } from '../../telegram/telegram';
+import { InvisibleRemoverPipe } from '../../pipes/invisibleRemover/invisible-remover-pipe';
 
 @Component({
-  imports: [InvisibleRemoverPipe],
+  imports: [],
   selector: 'app-nickname',
   styleUrl: './nickname.scss',
   templateUrl: './nickname.html',
@@ -29,9 +31,20 @@ export class Nickname implements OnDestroy {
   private text = viewChild.required<ElementRef<HTMLElement>>('text');
   private resizeObserver?: ResizeObserver;
 
+  private invisibleRemover = new InvisibleRemoverPipe();
+
+  displayValue = computed(() => {
+    const value = this.value();
+    const cleaned = value ? this.invisibleRemover.transform(value) : '';
+
+    if (cleaned) return cleaned;
+
+    return this.username() ? `@${this.username()}` : '';
+  });
+
   constructor() {
     afterRenderEffect(() => {
-      this.value();
+      this.displayValue();
       this.align();
       this.measure();
 
@@ -39,6 +52,11 @@ export class Nickname implements OnDestroy {
         this.resizeObserver = new ResizeObserver(() => this.measure());
         this.resizeObserver.observe(this.viewport().nativeElement);
         this.resizeObserver.observe(this.text().nativeElement);
+      }
+    });
+
+    effect(() => {
+      if (this.value() === null || this.value() === '') {
       }
     });
   }

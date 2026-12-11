@@ -9,9 +9,9 @@
     >
       <div class="avatar">
         @if (showImage()) {
-          <img [src]="u.photo_url" [alt]="u.first_name" (error)="onImageError()">
+          <img (click)="openTelegramProfile($event)" [src]="u.photo_url" [alt]="u.first_name" (error)="onImageError()">
         } @else {
-          <span class="placeholder" [style.background]="bgColor()" aria-hidden="true">
+          <span (click)="openTelegramProfile($event)" class="placeholder" [style.background]="bgColor()" aria-hidden="true">
             {{ initial() }}
           </span>
         }

@@ -1,6 +1,7 @@
 import { Component, input, inject, OnInit, output, computed, signal } from '@angular/core';
 import { MeResponse } from '../../../api/user/user';
 import { Nickname } from '../../../components/nickname/nickname';
+import { Telegram } from '../../../telegram/telegram';
 
 const AVATAR_COLORS = [
   '#e17076',
@@ -20,6 +21,8 @@ const AVATAR_COLORS = [
   templateUrl: './avatar.html',
 })
 export class Avatar {
+  private tgService = inject(Telegram)
+
   currentUserId = input.required<number>();
   user = input.required<MeResponse>();
   isOwner = input<boolean>(false);
@@ -82,5 +85,18 @@ export class Avatar {
 
   onImageError() {
     this.failedUrl.set(this.user().photo_url);
+  }
+
+  openTelegramProfile(event: MouseEvent) {
+    if (!this.user().username) return;
+
+    event.preventDefault();
+
+    const url = `https://t.me/${!this.user().username}`;
+    if (this.tgService.webApp === null) {
+      window.open(url, '_blank');
+    } else {
+      this.tgService.tg.openTelegramLink(url);
+    }
   }
 }

@@ -18,7 +18,16 @@ import { interval } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-  imports: [Avatar, DatePipe, RouterLink, Nickname, Header, Skeleton, MatRippleModule, EditWishlist],
+  imports: [
+    Avatar,
+    DatePipe,
+    RouterLink,
+    Nickname,
+    Header,
+    Skeleton,
+    MatRippleModule,
+    EditWishlist,
+  ],
   selector: 'app-group-overview',
   styleUrl: './group-overview.scss',
   templateUrl: './group-overview.html',
@@ -46,13 +55,13 @@ export class GroupOverview implements OnInit {
   });
   isOwner = this.groupContext.isOwner;
   currentUserId = this.tgService.user.id;
-  currentUserWishlist = computed(() =>
-    this.gameData()?.wishlist ?? '',
-  );
+  currentUserWishlist = computed(() => this.gameData()?.wishlist ?? '');
   protected isMakingDistribution = signal<boolean>(false);
 
   constructor() {
-    interval(1000).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.now.set(Date.now()));
+    interval(1000)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.now.set(Date.now()));
     effect(() => {
       if (this.isSelectedGifters()) {
         this.getWhoGiftTo();
@@ -90,13 +99,13 @@ export class GroupOverview implements OnInit {
     const groupId = this.gameData()?.id;
     if (!groupId) return;
 
-    this.isMakingDistribution.set(true)
+    this.isMakingDistribution.set(true);
 
     this.gameService.makeDistribution(groupId).subscribe({
       next: () => {
         this.groupContext.ensureLoaded(groupId, true).subscribe({
           next: () => {
-            this.isMakingDistribution.set(true)
+            this.isMakingDistribution.set(true);
           },
           error: (err) => console.error('Не удалось обновить данные группы:', err),
         });
@@ -200,5 +209,18 @@ export class GroupOverview implements OnInit {
   protected copyToClipboard() {
     const string = `https://t.me/secret_santa_rubot?start=${this.gameData()?.id}`;
     this.clipboard.copy(string);
+  }
+
+  openTelegramProfile(event: MouseEvent) {
+    if (!this.whoGiftTo()?.username) return;
+
+    event.preventDefault();
+
+    const url = `https://t.me/${!this.whoGiftTo()?.username}`;
+    if (this.tgService.webApp === null) {
+      window.open(url, '_blank');
+    } else {
+      this.tgService.tg.openTelegramLink(url);
+    }
   }
 }
