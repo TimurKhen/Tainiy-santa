@@ -42,7 +42,9 @@
               </div>
             }
           </div>
-          <div class="avatar"><img (click)="openTelegramProfile($event)" [src]="giftingTo.photo_url" [alt]="giftingTo.first_name"></div>
+          <div class="avatar">
+            <app-user-photo [user]="giftingTo" />
+          </div>
         </div>
       }
     }
