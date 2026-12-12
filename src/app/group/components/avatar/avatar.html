@@ -8,13 +8,7 @@
       (click)="onAvatarClick($event)"
     >
       <div class="avatar">
-        @if (showImage()) {
-          <img (click)="openTelegramProfile($event)" [src]="u.photo_url" [alt]="u.first_name" (error)="onImageError()">
-        } @else {
-          <span (click)="openTelegramProfile($event)" class="placeholder" [style.background]="bgColor()" aria-hidden="true">
-            {{ initial() }}
-          </span>
-        }
+        <app-user-photo [user]="u" />
       </div>
     </button>
 

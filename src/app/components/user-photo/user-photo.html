@@ -1,0 +1,7 @@
+@if (showImage()) {
+  <img [src]="user().photo_url" [alt]="user().first_name ?? ''" (error)="onImageError()">
+} @else {
+  <span class="placeholder" [style.background]="bgColor()" aria-hidden="true">
+    {{ initial() }}
+  </span>
+}

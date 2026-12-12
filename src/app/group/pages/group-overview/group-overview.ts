@@ -16,6 +16,7 @@ import { EditWishlist } from './edit-wishlist/edit-wishlist';
 import { TypeDateService } from '../../../groups/group-preview/type-date-service';
 import { interval } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { UserPhoto } from '../../../components/user-photo/user-photo';
 
 @Component({
   imports: [
@@ -27,6 +28,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     Skeleton,
     MatRippleModule,
     EditWishlist,
+    UserPhoto,
   ],
   selector: 'app-group-overview',
   styleUrl: './group-overview.scss',
@@ -71,10 +73,6 @@ export class GroupOverview implements OnInit {
 
   ngOnInit() {
     this.backButtonService.show();
-  }
-
-  getDate(string: string): Date {
-    return new Date(string);
   }
 
   onExit() {
@@ -209,18 +207,5 @@ export class GroupOverview implements OnInit {
   protected copyToClipboard() {
     const string = `https://t.me/secret_santa_rubot?start=${this.gameData()?.id}`;
     this.clipboard.copy(string);
-  }
-
-  openTelegramProfile(event: MouseEvent) {
-    if (!this.whoGiftTo()?.username) return;
-
-    event.preventDefault();
-
-    const url = `https://t.me/${!this.whoGiftTo()?.username}`;
-    if (this.tgService.webApp === null) {
-      window.open(url, '_blank');
-    } else {
-      this.tgService.tg.openTelegramLink(url);
-    }
   }
 }
