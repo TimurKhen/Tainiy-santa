@@ -26,6 +26,19 @@
     border-radius: 16px;
     gap: 1rem;
 
+    .hidden-username {
+      width: 90%;
+      height: 1lh;
+    }
+
+    .hidden-message {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      font-size: smaller;
+    }
+
     .avatar {
       display: flex;
       justify-content: center;
@@ -37,6 +50,12 @@
 
       max-width: 60px;
       overflow: hidden;
+
+      .hidden-avatar {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+      }
 
       img {
         width: 100%;
@@ -282,6 +301,10 @@ html.tg-light .exit-icon {
   }
 }
 
+.tg-spoiler {
+  @include tg-spoiler;
+}
+
 .enter {animation: show-animation 0.8s ease-out;}
 
 @keyframes show-animation {
@@ -294,3 +317,4 @@ html.tg-light .exit-icon {
     transform: translateY(0);
   }
 }
+
