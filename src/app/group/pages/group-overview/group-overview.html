@@ -34,28 +34,16 @@
             } @else {
               <p><img src="tgGifs/gift.webp"> Вы дарите подарок:</p>
             }
-            @if (!isHidden()) {
-              <app-nickname [value]="giftingTo.first_name + ' ' + giftingTo.last_name" [username]="giftingTo.username" />
-            } @else {
-              <div class="hidden-username tg-spoiler"></div>
-            }
-            @if (giftingTo.wishlist?.trim() && !isHidden()) {
+            <app-nickname [value]="giftingTo.first_name + ' ' + giftingTo.last_name" [username]="giftingTo.username" />
+            @if (giftingTo.wishlist?.trim()) {
               <div class="recipient-wishlist">
                 <strong>🎁 Вишлист</strong>
                 <p>{{ giftingTo.wishlist }}</p>
               </div>
-            } @else if (isHidden()) {
-              <div class="hidden-message">
-                <p>Переверните экран - чтобы отобразить</p>
-              </div>
             }
           </div>
           <div class="avatar">
-            @if (!isHidden()) {
-              <app-user-photo [user]="giftingTo" />
-            } @else {
-              <div class="hidden-avatar tg-spoiler"></div>
-            }
+            <app-user-photo [user]="giftingTo" />
           </div>
         </div>
       }

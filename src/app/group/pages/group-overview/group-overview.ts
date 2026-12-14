@@ -1,13 +1,4 @@
-import {
-  Component,
-  computed,
-  DestroyRef,
-  effect,
-  inject,
-  OnDestroy,
-  OnInit,
-  signal,
-} from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { Avatar } from '../../components/avatar/avatar';
 import { DatePipe } from '@angular/common';
 import { GroupContext } from '../../services/group-context';
@@ -26,7 +17,6 @@ import { TypeDateService } from '../../../groups/group-preview/type-date-service
 import { interval } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UserPhoto } from '../../../components/user-photo/user-photo';
-import { Accelerometer } from '../../../telegram/accelerometer/accelerometer';
 
 @Component({
   imports: [
@@ -44,31 +34,31 @@ import { Accelerometer } from '../../../telegram/accelerometer/accelerometer';
   styleUrl: './group-overview.scss',
   templateUrl: './group-overview.html',
 })
-export class GroupOverview implements OnInit, OnDestroy {
-  whoGiftTo = signal<MeResponse | null>(null);
-  activeMemberId = signal<number | null>(null);
-  removingIds = signal<Set<number>>(new Set());
-  isSelectedGifters = computed(() => this.gameData()?.is_selected_gifters);
-  currentUserWishlist = computed(() => this.gameData()?.wishlist ?? '');
-  protected isMakingDistribution = signal<boolean>(false);
+export class GroupOverview implements OnInit {
   private destroyRef = inject(DestroyRef);
   private groupContext = inject(GroupContext);
-  gameData = this.groupContext.gameData;
-  isOwner = this.groupContext.isOwner;
   private gameService = inject(Game);
   private router = inject(Router);
   private backButtonService = inject(BackButton);
   private tgService = inject(Telegram);
-  currentUserId = this.tgService.user.id;
   private clipboard = inject(Clipboard);
   private typeDateService = inject(TypeDateService);
   private now = signal(Date.now());
+
+  whoGiftTo = signal<MeResponse | null>(null);
+  today = signal<Date>(new Date());
+  activeMemberId = signal<number | null>(null);
+  removingIds = signal<Set<number>>(new Set());
+  gameData = this.groupContext.gameData;
+  isSelectedGifters = computed(() => this.gameData()?.is_selected_gifters);
   isEnded = computed(() => {
     const game = this.gameData();
     return !!game && this.typeDateService.isGroupEnded(game, new Date(this.now()));
   });
-  private accel = inject(Accelerometer);
-  isHidden = this.accel.hidden;
+  isOwner = this.groupContext.isOwner;
+  currentUserId = this.tgService.user.id;
+  currentUserWishlist = computed(() => this.gameData()?.wishlist ?? '');
+  protected isMakingDistribution = signal<boolean>(false);
 
   constructor() {
     interval(1000)
@@ -83,11 +73,6 @@ export class GroupOverview implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.backButtonService.show();
-    this.accel.start();
-  }
-
-  ngOnDestroy() {
-    this.accel.stop();
   }
 
   onExit() {

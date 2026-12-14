@@ -1,4 +1,3 @@
-@use 'sass:math';
 @import "tgColors";
 
 @mixin tg-container {
@@ -25,69 +24,4 @@
   justify-content: space-between;
   padding: 1rem 0.8rem;
   position: relative;
-}
-
-$spoiler-bg: rgba(120, 120, 130, 0.25);
-$dot-color: rgba(255, 255, 255, 0.65);
-
-
-@function circle-pos($base-x, $base-y, $radius, $angle-deg, $dir: 1) {
-  $rad: math.div($angle-deg * math.$pi, 180) * $dir;
-  $x: math.round($base-x + $radius * math.cos($rad));
-  $y: math.round($base-y + $radius * math.sin($rad));
-  @return #{$x}px #{$y}px;
-}
-
-@keyframes tg-noise-shift {
-  @for $i from 0 through 8 {
-    $percent: $i * 12.5%;
-    $angle: $i * 45;
-
-    #{$percent} {
-      background-position:
-        circle-pos(0, 0, 8, $angle, 1),
-        circle-pos(12, 8, 6, $angle + 90, -1),
-        circle-pos(6, 14, 10, $angle + 180, 1);
-    }
-  }
-}
-
-@mixin tg-spoiler {
-  position: relative;
-  display: inline-block;
-  padding: 0 4px;
-  border-radius: 6px;
-  color: transparent;
-  background-color: $spoiler-bg;
-  user-select: none;
-  cursor: pointer;
-  overflow: hidden;
-  transition: color 0.25s ease, background-color 0.25s ease;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    background-image:
-      radial-gradient($dot-color 1px, transparent 1px),
-      radial-gradient($dot-color 1px, transparent 1px),
-      radial-gradient($dot-color 0.8px, transparent 0.8px);
-    background-size: 14px 14px, 19px 19px, 11px 11px;
-    animation: tg-noise-shift 4s linear infinite;
-    opacity: 1;
-    transition: opacity 0.25s ease;
-    pointer-events: none;
-  }
-
-  &.is-revealed {
-    color: inherit;
-    background-color: transparent;
-    user-select: auto;
-
-    &::before {
-      opacity: 0;
-    }
-  }
 }
