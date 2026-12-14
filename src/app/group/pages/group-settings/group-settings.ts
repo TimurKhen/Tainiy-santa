@@ -16,6 +16,7 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { Telegram } from '../../../telegram/telegram';
 import { BackButton } from '../../../telegram/backButton/back-button';
+import { MatRipple } from '@angular/material/core';
 
 interface SmallInput {
   icon: string;
@@ -24,7 +25,7 @@ interface SmallInput {
 }
 
 @Component({
-  imports: [EditTextInput, EditDateInput],
+  imports: [EditTextInput, EditDateInput, MatRipple],
   selector: 'app-group-settings',
   styleUrl: './group-settings.scss',
   templateUrl: './group-settings.html',

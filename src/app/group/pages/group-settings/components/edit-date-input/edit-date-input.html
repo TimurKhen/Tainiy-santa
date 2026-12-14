@@ -1,4 +1,4 @@
-<div class="input" (click)="changeValue()">
+<div class="input" matRipple (click)="changeValue()">
   <div class="header-row">
     <div class="label">
       <p>{{ icon() }}</p>
@@ -70,11 +70,12 @@
         class="ok"
         [disabled]="!isValid()"
         (click)="newValue($event)"
+        matRipple
       >
         <img src="icons/ok.svg">
       </button>
 
-      <button class="no" (click)="close($event)">
+      <button class="no" (click)="close($event)" matRipple>
         <img src="icons/no.svg">
       </button>
     </div>
