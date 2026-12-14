@@ -43,14 +43,14 @@
             </div>
           </div>
 
-          <div class="gift-list">
-            @if (giftingTo.wishlist?.trim()) {
-              <div class="recipient-wishlist">
-                <strong>🎁 Вишлист</strong>
-                <p>{{ giftingTo.wishlist }}</p>
-              </div>
-            }
-          </div>
+          @if (giftingTo.wishlist?.trim()) {
+            <div class="gift-list">
+                <div class="recipient-wishlist">
+                  <strong>🎁 Вишлист</strong>
+                  <p>{{ giftingTo.wishlist }}</p>
+                </div>
+            </div>
+          }
         </div>
       }
     }
