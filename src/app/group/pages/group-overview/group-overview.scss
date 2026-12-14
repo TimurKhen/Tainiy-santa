@@ -20,55 +20,62 @@
     background-color: $tg-bg-color;
 
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    //align-items: center;
     padding: 1rem;
     border-radius: 16px;
     gap: 1rem;
 
-    .avatar {
+    .top {
+      width: 100%;
       display: flex;
-      justify-content: center;
-      align-items: center;
+      justify-content: space-between;
 
-      background: $tg-secondary-bg-color;
-      border-radius: 999px;
-      aspect-ratio: 1/1;
-
-      width: 60px;
-      overflow: hidden;
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-    }
-
-    .info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-
-      p {
-        display: inline-flex;
+      .avatar {
+        display: flex;
+        justify-content: center;
         align-items: center;
-        height: 1lh;
-        gap: 0.4rem;
-        border-radius: 9999px;
+
+        background: $tg-secondary-bg-color;
+        border-radius: 999px;
+        aspect-ratio: 1/1;
+
+        width: 60px;
+        overflow: hidden;
 
         img {
-          width: auto;
-          height: 1lh;
-          vertical-align: middle;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
         }
       }
 
-      app-nickname {
-        font-size: large;
-        font-weight: bold;
+      .info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+
+        p {
+          display: inline-flex;
+          align-items: center;
+          height: 1lh;
+          gap: 0.4rem;
+          border-radius: 9999px;
+
+          img {
+            width: auto;
+            height: 1lh;
+            vertical-align: middle;
+          }
+        }
+
+        app-nickname {
+          font-size: large;
+          font-weight: bold;
+        }
       }
     }
+
 
     .recipient-wishlist {
       max-width: 100%;
