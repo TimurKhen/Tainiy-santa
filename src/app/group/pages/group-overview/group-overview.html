@@ -35,22 +35,44 @@
               } @else {
                 <p><img src="tgGifs/gift.webp"> Вы дарите подарок:</p>
               }
-              <app-nickname [value]="giftingTo.first_name + ' ' + giftingTo.last_name" [username]="giftingTo.username" />
+              @if (isHidden()) {
+                <div class="hidden-username tg-spoiler"></div>
+              } @else {
+                <app-nickname [value]="giftingTo.first_name + ' ' + giftingTo.last_name" [username]="giftingTo.username"
+                />
+              }
             </div>
 
             <div class="avatar">
-              <app-user-photo [user]="giftingTo" />
+              @if (isHidden()) {
+                <div class="hidden-avatar tg-spoiler"></div>
+              } @else {
+                <app-user-photo [user]="giftingTo" />
+              }
             </div>
           </div>
 
-          @if (giftingTo.wishlist?.trim()) {
-            <div class="gift-list">
-                <div class="recipient-wishlist">
-                  <strong>🎁 Вишлист</strong>
-                  <p>{{ giftingTo.wishlist }}</p>
-                </div>
+          @if (giftingTo.wishlist?.trim() && !isHidden()) {
+            <div class="gift-list" animate.enter="wishlist-show" animate.leave="wishlist-hide">
+              <div class="recipient-wishlist">
+                <strong>🎁 Вишлист</strong>
+                <p>{{ giftingTo.wishlist }}</p>
+              </div>
             </div>
           }
+          <div class="hide-show-buttons">
+            @if (isHidden()) {
+              <span (click)="changeShowButton($event)" class="button" animate.enter="button-enter" animate.leave="button-leave">
+                <span class="eye-icon off"></span>
+                <p>Показать</p>
+              </span>
+            } @else {
+              <span (click)="changeShowButton($event)" class="button" animate.enter="button-enter" animate.leave="button-leave">
+                <span class="eye-icon on"></span>
+                <p>Скрыть</p>
+              </span>
+            }
+          </div>
         </div>
       }
     }
@@ -116,7 +138,9 @@
   @if (gameData(); as data) {
     @if (isOwner() && !isSelectedGifters() && !isEnded()) {
       @if (data.users.length >= 2) {
-        <button [disabled]="isMakingDistribution()" matRipple class="make-distribution" (click)="makeDistribution()">🎲 Провести жеребьёвку</button>
+        <button [disabled]="isMakingDistribution()" matRipple class="make-distribution" (click)="makeDistribution()">🎲
+          Провести жеребьёвку
+        </button>
       } @else {
         <button>Одному сыграть не получится</button>
       }

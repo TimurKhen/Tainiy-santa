@@ -5,11 +5,11 @@
     @if (!isEditing()) {
       <button type="button" matRipple class="edit" (click)="edit()">
         @if (value().trim()) {
-          <span class="label" animate.enter="label-enter" animate.leave="label-leave">
+          <span class="label" animate.leave="label-leave">
             Изменить
           </span>
         } @else {
-          <span class="label" animate.enter="label-enter" animate.leave="label-leave">
+          <span class="label" animate.leave="label-leave">
             Добавить
           </span>
         }
