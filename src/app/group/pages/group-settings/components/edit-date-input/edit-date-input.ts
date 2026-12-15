@@ -1,6 +1,7 @@
 import { Component, computed, input, linkedSignal, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
+import { MatRipple } from '@angular/material/core';
 
 interface SmallInput {
   icon: string;
@@ -31,14 +32,13 @@ const addDays = (iso: string, days: number): string => {
   return toIso(date);
 };
 
-// Noon keeps the calendar day unchanged after conversion to UTC.
 const toNoonIso = (date: string): string => {
   const [year, month, day] = date.split('-').map(Number);
   return new Date(year, month - 1, day, 12).toISOString();
 };
 
 @Component({
-  imports: [FormsModule, DatePipe],
+  imports: [FormsModule, DatePipe, MatRipple],
   selector: 'app-edit-date-input',
   styleUrl: './edit-date-input.scss',
   templateUrl: './edit-date-input.html',
@@ -46,7 +46,8 @@ const toNoonIso = (date: string): string => {
 export class EditDateInput {
   icon = input<string>('');
   label = input<string>('');
-  first = input.required<SmallInput>();  second = input.required<SmallInput>();
+  first = input.required<SmallInput>();
+  second = input.required<SmallInput>();
   maxDate = input<string | null>(null);
   valueChange = output<{ first: SmallInput; second: SmallInput }>();
 

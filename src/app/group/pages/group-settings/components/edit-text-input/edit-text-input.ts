@@ -1,8 +1,9 @@
 import { Component, effect, ElementRef, input, output, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MatRipple } from '@angular/material/core';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, MatRipple],
   selector: 'app-edit-text-input',
   styleUrl: './edit-text-input.scss',
   templateUrl: './edit-text-input.html',

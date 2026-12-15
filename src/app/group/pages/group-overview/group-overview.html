@@ -28,35 +28,29 @@
     @if (isSelectedGifters()) {
       @if (whoGiftTo(); as giftingTo) {
         <div class="giftTo">
-          <div class="info">
-            @if (isEnded()) {
-              <p><img src="tgGifs/gift.webp"> Вы дарили подарок:</p>
-            } @else {
-              <p><img src="tgGifs/gift.webp"> Вы дарите подарок:</p>
-            }
-            @if (!isHidden()) {
+          <div class="top">
+            <div class="info">
+              @if (isEnded()) {
+                <p><img src="tgGifs/gift.webp"> Вы дарили подарок:</p>
+              } @else {
+                <p><img src="tgGifs/gift.webp"> Вы дарите подарок:</p>
+              }
               <app-nickname [value]="giftingTo.first_name + ' ' + giftingTo.last_name" [username]="giftingTo.username" />
-            } @else {
-              <div class="hidden-username tg-spoiler"></div>
-            }
-            @if (giftingTo.wishlist?.trim() && !isHidden()) {
-              <div class="recipient-wishlist">
-                <strong>🎁 Вишлист</strong>
-                <p>{{ giftingTo.wishlist }}</p>
-              </div>
-            } @else if (isHidden()) {
-              <div class="hidden-message">
-                <p>Переверните экран - чтобы отобразить</p>
-              </div>
-            }
-          </div>
-          <div class="avatar">
-            @if (!isHidden()) {
+            </div>
+
+            <div class="avatar">
               <app-user-photo [user]="giftingTo" />
-            } @else {
-              <div class="hidden-avatar tg-spoiler"></div>
-            }
+            </div>
           </div>
+
+          @if (giftingTo.wishlist?.trim()) {
+            <div class="gift-list">
+                <div class="recipient-wishlist">
+                  <strong>🎁 Вишлист</strong>
+                  <p>{{ giftingTo.wishlist }}</p>
+                </div>
+            </div>
+          }
         </div>
       }
     }

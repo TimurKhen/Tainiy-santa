@@ -33,14 +33,14 @@
     </div>
   }
 
-  <button class="delete-group" (click)="deleteGroup()">
+  <button class="delete-group" matRipple (click)="deleteGroup()">
     <p>Удалить группу</p>
   </button>
 </div>
 
 @if (!isTyping()) {
   <div class="bottom-buttons">
-    <button (click)="save()" [disabled]="isSaving()">
+    <button (click)="save()" matRipple [disabled]="isSaving()">
       {{ isSaving() ? 'Сохранение…' : 'Сохранить' }}
     </button>
   </div>
