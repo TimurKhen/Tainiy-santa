@@ -33,6 +33,7 @@ $offset: calc(#{$topSafeArea} + #{$topContentSafeArea} + #{$gap});
   box-sizing: border-box;
   background-color: $tg-bg-color;
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   padding: calc(1rem - 0.75rem * var(--p));

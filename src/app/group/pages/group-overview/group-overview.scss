@@ -16,13 +16,13 @@
 
   .giftTo {
     width: 90%;
-    height: 100%;
     background-color: $tg-bg-color;
 
     display: flex;
     flex-direction: column;
     padding: 1rem;
     border-radius: 16px;
+    margin-bottom: 0 !important;
 
     .top {
       width: 100%;
@@ -40,6 +40,10 @@
 
         width: 60px;
         overflow: hidden;
+
+        .hidden-avatar {
+          background-color: $spoiler-bg;
+        }
 
         img, .hidden-avatar {
           width: 100%;
@@ -127,7 +131,9 @@
       position: relative;
       overflow: hidden;
       display: inline-grid;
-      justify-content: flex-start;
+      grid-template-rows: 1fr; // фиксируем одну строку
+      align-items: center;
+      justify-items: start;
 
       .button {
         display: flex;
@@ -145,26 +151,6 @@
           transform: translateY(4px);
         }
 
-        .eye-icon {
-          display: inline-block;
-          width: 1lh;
-          height: auto;
-          aspect-ratio: 1/1;
-          flex-shrink: 0;
-
-          background-color: $tg-hint-color;
-
-          &.off {
-            mask: url('/icons/visibility_off.svg') no-repeat center / contain;
-            -webkit-mask: url('/icons/visibility_off.svg') no-repeat center / contain;
-          }
-
-          &.on {
-            mask: url('/icons/visibility.svg') no-repeat center / contain;
-            -webkit-mask: url('/icons/visibility.svg') no-repeat center / contain;
-          }
-        }
-
         p {
           color: $tg-hint-color;
         }
@@ -176,7 +162,6 @@
         pointer-events: none;
       }
     }
-
   }
 
   .owner-buttons {

@@ -63,12 +63,10 @@
           <div class="hide-show-buttons">
             @if (isHidden()) {
               <span (click)="changeShowButton($event)" class="button" animate.enter="button-enter" animate.leave="button-leave">
-                <span class="eye-icon off"></span>
                 <p>Показать</p>
               </span>
             } @else {
               <span (click)="changeShowButton($event)" class="button" animate.enter="button-enter" animate.leave="button-leave">
-                <span class="eye-icon on"></span>
                 <p>Скрыть</p>
               </span>
             }
