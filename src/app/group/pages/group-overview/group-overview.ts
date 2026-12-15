@@ -17,6 +17,7 @@ import { TypeDateService } from '../../../groups/group-preview/type-date-service
 import { interval } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UserPhoto } from '../../../components/user-photo/user-photo';
+import { IsHiding } from '../../../api/isHidingState/is-hiding';
 
 @Component({
   imports: [
@@ -43,22 +44,24 @@ export class GroupOverview implements OnInit {
   private tgService = inject(Telegram);
   private clipboard = inject(Clipboard);
   private typeDateService = inject(TypeDateService);
-  private now = signal(Date.now());
+  private isHidingService = inject(IsHiding);
+  isHidden = this.isHidingService.isHiding;
 
   whoGiftTo = signal<MeResponse | null>(null);
-  today = signal<Date>(new Date());
   activeMemberId = signal<number | null>(null);
   removingIds = signal<Set<number>>(new Set());
-  gameData = this.groupContext.gameData;
   isSelectedGifters = computed(() => this.gameData()?.is_selected_gifters);
+  currentUserWishlist = computed(() => this.gameData()?.wishlist ?? '');
+  protected isMakingDistribution = signal<boolean>(false);
+
+  gameData = this.groupContext.gameData;
+  isOwner = this.groupContext.isOwner;
+  currentUserId = this.tgService.user.id;
+  private now = signal(Date.now());
   isEnded = computed(() => {
     const game = this.gameData();
     return !!game && this.typeDateService.isGroupEnded(game, new Date(this.now()));
   });
-  isOwner = this.groupContext.isOwner;
-  currentUserId = this.tgService.user.id;
-  currentUserWishlist = computed(() => this.gameData()?.wishlist ?? '');
-  protected isMakingDistribution = signal<boolean>(false);
 
   constructor() {
     interval(1000)
@@ -207,5 +210,11 @@ export class GroupOverview implements OnInit {
   protected copyToClipboard() {
     const string = `https://t.me/secret_santa_rubot?start=${this.gameData()?.id}`;
     this.clipboard.copy(string);
+  }
+
+  protected changeShowButton($event: MouseEvent) {
+    $event.preventDefault();
+
+    this.isHidden.update((v: boolean) => !v)
   }
 }

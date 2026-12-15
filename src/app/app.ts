@@ -19,7 +19,6 @@ export class App implements OnInit {
   private tgService = inject(Telegram);
   private backButton = inject(BackButton);
   private router = inject(Router);
-  private location = inject(Location);
   private renderer = inject(Renderer2);
   private document = inject(DOCUMENT);
   private userService = inject(UserService);

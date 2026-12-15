@@ -41,9 +41,10 @@
         width: 60px;
         overflow: hidden;
 
-        img {
+        img, .hidden-avatar {
           width: 100%;
           height: 100%;
+          aspect-ratio: 1/1;
           object-fit: cover;
         }
       }
@@ -52,6 +53,11 @@
         display: flex;
         flex-direction: column;
         gap: 0.8rem;
+
+        .hidden-username {
+          width: 90%;
+          height: 1.5lh;
+        }
 
         p {
           display: inline-flex;
@@ -74,10 +80,33 @@
       }
     }
 
+    .gift-list {
+      display: grid;
+      grid-template-rows: 1fr;
+      width: auto;
+      opacity: 1;
+      transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+      padding-top: 1rem;
+    }
+
+    .wishlist-show {
+      @starting-style {
+        grid-template-rows: 0fr;
+        opacity: 0;
+        padding-top: 1rem;
+      }
+    }
+
+    .wishlist-hide {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      padding-top: 0;
+    }
 
     .recipient-wishlist {
+      overflow: hidden;
+      min-height: 0;
       max-width: 100%;
-      margin-top: 1rem;
 
       strong {
         font-size: 0.85rem;
@@ -92,6 +121,62 @@
         user-select: auto;
       }
     }
+
+    .hide-show-buttons {
+      margin-top: 1rem;
+      position: relative;
+      overflow: hidden;
+      display: inline-grid;
+      justify-content: flex-start;
+
+      .button {
+        display: flex;
+        align-items: center;
+        height: 1lh;
+        gap: 0.5rem;
+        padding: 0.5rem 2rem 0.5rem 0;
+        box-sizing: content-box;
+
+        grid-area: 1 / 1;
+        transition: opacity 180ms ease, transform 180ms ease;
+
+        @starting-style {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+
+        .eye-icon {
+          display: inline-block;
+          width: 1lh;
+          height: auto;
+          aspect-ratio: 1/1;
+          flex-shrink: 0;
+
+          background-color: $tg-hint-color;
+
+          &.off {
+            mask: url('/icons/visibility_off.svg') no-repeat center / contain;
+            -webkit-mask: url('/icons/visibility_off.svg') no-repeat center / contain;
+          }
+
+          &.on {
+            mask: url('/icons/visibility.svg') no-repeat center / contain;
+            -webkit-mask: url('/icons/visibility.svg') no-repeat center / contain;
+          }
+        }
+
+        p {
+          color: $tg-hint-color;
+        }
+      }
+
+      .button-leave {
+        opacity: 0;
+        transform: translateY(-4px);
+        pointer-events: none;
+      }
+    }
+
   }
 
   .owner-buttons {
@@ -228,11 +313,10 @@
         max-height: 120px;
         opacity: 1;
         overflow: hidden;
-        transition:
-          max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.22s ease,
-          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-          margin 0.28s ease;
+        transition: max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        margin 0.28s ease;
 
         &.removing {
           max-height: 0;
@@ -288,7 +372,13 @@ html.tg-light .exit-icon {
   }
 }
 
-.enter {animation: show-animation 0.8s ease-out;}
+.enter {
+  animation: show-animation 0.8s ease-out;
+}
+
+.tg-spoiler {
+  @include tg-spoiler;
+}
 
 @keyframes show-animation {
   0% {
