@@ -1,6 +1,7 @@
 @import "tgColors";
 @import "emojiInString";
 @import "formStyles";
+@import "container";
 
 .container {
   display: flex;
@@ -24,6 +25,7 @@
     display: flex;
     flex-direction: column;
     gap: 2rem;
+    padding-bottom: 20dvh;
 
     .name, .place {
       display: flex;
@@ -37,6 +39,24 @@
 
         input {
           @include input;
+        }
+      }
+    }
+
+    .can-gift-all-time {
+      @include tg-container;
+
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.5rem 0.8rem;
+
+      .tag {
+        app-slide-toggle {
+          display: flex;
+          height: 100%;
         }
       }
     }

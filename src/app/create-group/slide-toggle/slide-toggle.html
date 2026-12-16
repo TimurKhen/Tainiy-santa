@@ -1,0 +1,14 @@
+<label class="ios-toggle" [class.is-disabled]="disabled()">
+  <input
+    type="checkbox"
+    role="switch"
+    class="ios-toggle__input"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    [attr.aria-label]="ariaLabel()"
+    (change)="onToggle($event)"
+  />
+  <span class="ios-toggle__track" aria-hidden="true">
+        <span class="ios-toggle__thumb"></span>
+      </span>
+</label>

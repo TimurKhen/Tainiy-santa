@@ -9,9 +9,20 @@ import { map, startWith } from 'rxjs';
 import { Game } from '../api/games/game';
 import { Location } from '@angular/common';
 import { MatRipple } from '@angular/material/core';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { SlideToggle } from './slide-toggle/slide-toggle';
 
 @Component({
-  imports: [ReactiveFormsModule, IconSelect, GiftBudget, Dates, Dates, MatRipple],
+  imports: [
+    ReactiveFormsModule,
+    IconSelect,
+    GiftBudget,
+    Dates,
+    Dates,
+    MatRipple,
+    MatSlideToggle,
+    SlideToggle,
+  ],
   selector: 'app-create-group',
   styleUrl: './create-group.scss',
   templateUrl: './create-group.html',
@@ -28,6 +39,7 @@ export class CreateGroup {
     swapDate: new FormControl<Date | null>(null, [Validators.required]),
     icon: new FormControl<string | File>('', [Validators.required]),
     place: new FormControl<string>('', [Validators.required, Validators.maxLength(20)]),
+    can_swap_before_end: new FormControl<boolean>(false, {nonNullable: true}),
   });
 
   readonly isValid = toSignal(
@@ -50,7 +62,6 @@ export class CreateGroup {
 
     this.isCreating.set(true);
 
-
     const values = this.createForm.value as {
       name: string;
       budget: number;
@@ -62,6 +73,7 @@ export class CreateGroup {
 
     this.gameService.createGame(values).subscribe({
       next: (response) => {
+        console.log(response);
         this.isCreating.set(false);
         this.location.back();
       },

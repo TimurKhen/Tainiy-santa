@@ -1,0 +1,93 @@
+.ios-toggle {
+  --toggle-width: 51px;
+  --toggle-height: 31px;
+  --toggle-padding: 2px;
+  --thumb-size: 27px;
+  --thumb-active-width: 33px;
+
+  --track-off-bg: rgba(120, 120, 128, 0.16);
+  --track-on-bg: #34c759;
+  --thumb-bg: #ffffff;
+  --thumb-shadow: 0 2px 4px rgba(0, 0, 0, 0.15), 0 2px 1px rgba(0, 0, 0, 0.06);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &.is-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.ios-toggle__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ios-toggle__track {
+  position: relative;
+  width: var(--toggle-width);
+  height: var(--toggle-height);
+  border-radius: 999px;
+  background-color: var(--track-off-bg);
+  transition: background-color 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.ios-toggle__thumb {
+  position: absolute;
+  top: var(--toggle-padding);
+  left: var(--toggle-padding);
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border-radius: 999px;
+  background-color: var(--thumb-bg);
+  box-shadow: var(--thumb-shadow);
+  transition:
+    transform 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.ios-toggle__input:checked + .ios-toggle__track {
+  background-color: var(--track-on-bg);
+
+  .ios-toggle__thumb {
+    transform: translateX(
+      calc(var(--toggle-width) - var(--thumb-size) - var(--toggle-padding) * 2)
+    );
+  }
+}
+
+.ios-toggle:not(.is-disabled):active {
+  .ios-toggle__thumb {
+    width: var(--thumb-active-width);
+  }
+
+  .ios-toggle__input:checked + .ios-toggle__track .ios-toggle__thumb {
+    transform: translateX(
+      calc(
+        var(--toggle-width) - var(--thumb-active-width) - var(--toggle-padding) * 2
+      )
+    );
+  }
+}
+
+.ios-toggle__input:focus-visible + .ios-toggle__track {
+  outline: 2px solid var(--track-on-bg);
+  outline-offset: 2px;
+}
+
+:host-context(.tg-dark),
+:host-context(.dark) {
+  .ios-toggle {
+    --track-off-bg: rgba(120, 120, 128, 0.32);
+    --track-on-bg: #30d158;
+  }
+}

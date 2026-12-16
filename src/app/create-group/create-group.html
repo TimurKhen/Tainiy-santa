@@ -66,6 +66,18 @@
       [distributionControl]="createForm.controls.distributionDate"
       [swapControl]="createForm.controls.swapDate"
     ></app-dates>
+
+    <label class="can-gift-all-time">
+      <p>Можно дарить в течении игры</p>
+
+      <div class="tag">
+        <app-slide-toggle
+          [checked]="createForm.controls.can_swap_before_end.value ?? false"
+          [disabled]="createForm.controls.can_swap_before_end.disabled"
+          (checkedChange)="createForm.controls.can_swap_before_end.setValue($event)"
+        />
+      </div>
+    </label>
   </form>
 </div>
 
